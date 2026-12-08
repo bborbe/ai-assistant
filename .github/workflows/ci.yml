@@ -46,7 +46,7 @@ jobs:
       # fetched from the same release, so a tampered asset fails the build.
       - name: Install Trivy
         env:
-          TRIVY_VERSION: "0.76.2"
+          TRIVY_VERSION: '0.76.2'
         run: |
           set -euo pipefail
           base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"

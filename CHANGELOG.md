@@ -11,6 +11,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 ## Unreleased
 
 - fix: Install Trivy from a pinned release tarball whose SHA-256 is verified, replacing the apt-repo route — that route needed the `apt-key` helper, which the current `ubuntu-latest` image no longer ships, so `Install Trivy` failed every run before the build started
+- fix: Update `cross-spawn` and `ws` to non-vulnerable versions (lockfile-only) so the `npm audit` gate in `make precommit` passes again
 
 ## v0.62.2
 
