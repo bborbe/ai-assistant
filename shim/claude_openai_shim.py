@@ -161,10 +161,10 @@ def _expand(p: str) -> str:
 HOST = setting("SHIM_HOST", "host", "127.0.0.1")
 PORT = setting("SHIM_PORT", "port", 8080)
 MODEL = setting("SHIM_MODEL", "model", "claude-code")
-CWD = _expand(setting("SHIM_CWD", "cwd", str(Path.home() / "Documents/Obsidian/Personal")))
+CWD = _expand(setting("SHIM_CWD", "cwd", str(Path.home() / "vaults/private-personal")))
 MCP_CONFIG = _expand(setting(
     "SHIM_MCP_CONFIG", "mcp_config", str(Path.home() / ".claude/mcp-obsidian-personal.json")))
-# The launcher that starts Claude, e.g. ~/Documents/workspaces/scripts/cc-personal.
+# The launcher that starts Claude, e.g. ~/code/scripts/cc-personal.
 # Naming a script rather than restating its flags is the point: the wrapper
 # already pins the router, model, effort and --add-dir set that every other
 # entry point uses, and a second copy of that list here drifts from it silently.

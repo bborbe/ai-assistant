@@ -21,8 +21,8 @@ all; pin M3 for voice.
 Not needed when the endpoint is the Claude Code shim.
 
 ```bash
-cd ~/Documents/workspaces/speech-to-speech
-git apply ~/Documents/workspaces/discord-assistant/patches/speech-to-speech-minimax-thinking.patch
+cd ~/code/speech-to-speech
+git apply ~/code/discord-assistant/patches/speech-to-speech-minimax-thinking.patch
 ```
 
 Worth upstreaming — the provider dispatch already exists in `_build_extra_body`,

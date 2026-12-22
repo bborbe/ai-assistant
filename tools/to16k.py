@@ -7,8 +7,8 @@
 
 Run inside the speech-to-speech venv (soxr + soundfile already live there):
 
-    cd ~/Documents/workspaces/speech-to-speech
-    uv run --python 3.13 python ~/Documents/workspaces/discord-voice-spike/to16k.py <in.wav>
+    cd ~/code/speech-to-speech
+    uv run --python 3.13 python ~/code/discord-voice-spike/to16k.py <in.wav>
 
 Why not `pcm[::3]`: Discord PCM is stereo *interleaved*, so striding by 3 walks
 alternating channels rather than downsampling; and decimating without a low-pass

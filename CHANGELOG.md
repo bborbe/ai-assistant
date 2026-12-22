@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 - MINOR version when you add functionality in a backwards-compatible manner, and
 - PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix: the shim's default working directory, the `s2s-minimax` checkout path and the example configs name `~/code`, `~/vaults` and `~/assistants`, where repos and vaults now live
+
 ## v0.62.3
 
 - fix: Install Trivy from a pinned release tarball whose SHA-256 is verified, replacing the apt-repo route — that route needed the `apt-key` helper, which the current `ubuntu-latest` image no longer ships, so `Install Trivy` failed every run before the build started

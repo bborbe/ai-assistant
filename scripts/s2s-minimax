@@ -17,7 +17,7 @@
 # The API key is pulled from TeamVault at runtime; it is never stored on disk.
 #
 # Override via env:
-#   S2S_DIR            — repo checkout (default: $HOME/Documents/workspaces/speech-to-speech)
+#   S2S_DIR            — repo checkout (default: $HOME/code/speech-to-speech)
 #   MINIMAX_SECRET_ID  — TeamVault secret key (default: MOPmQL)
 #   S2S_MODEL          — MiniMax model (default: MiniMax-M3)
 #   S2S_MIN_SILENCE_MS — silence before a turn ends (default: 700, upstream 64)
@@ -26,7 +26,7 @@
 
 set -euo pipefail
 
-S2S_DIR="${S2S_DIR:-$HOME/Documents/workspaces/speech-to-speech}"
+S2S_DIR="${S2S_DIR:-$HOME/code/speech-to-speech}"
 MINIMAX_SECRET_ID="${MINIMAX_SECRET_ID:-MOPmQL}"
 S2S_MODEL="${S2S_MODEL:-MiniMax-M3}"
 

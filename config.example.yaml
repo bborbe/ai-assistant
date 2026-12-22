@@ -23,11 +23,11 @@
 # outside `cwd`.
 #
 # ⚠️ A launcher's --add-dir set becomes readable by everyone on the Discord
-# allowlist. cc-personal adds ~/Documents/workspaces — every repo on the
+# allowlist. cc-personal adds ~/code — every repo on the
 # machine. Widen this deliberately, not by default.
-# claude_script: ~/Documents/workspaces/scripts/cc-personal
+# claude_script: ~/code/scripts/cc-personal
 
-cwd: ~/Documents/Obsidian/Personal
+cwd: ~/vaults/private-personal
 # mcp_config is ignored when claude_script is set — the launcher passes its own.
 mcp_config: ~/.claude/mcp-obsidian-personal.json
 sessions_file: ~/.claude/shim-sessions.json
@@ -36,7 +36,7 @@ sessions_file: ~/.claude/shim-sessions.json
 # allowed_tools: Read,Edit,Write,Glob,Grep,Bash(vault-cli:*),...
 
 # Told to the assistant so it knows the call is being written down, and where.
-transcript_dir: ~/Documents/Obsidian/Personal/60 Periodic Notes/Transcripts
+transcript_dir: ~/vaults/private-personal/60 Periodic Notes/Transcripts
 
 # Where a peer session's reply to a relay question is dropped, so the answer
 # reaches the speaker as a FILE instead of as a message.
@@ -53,7 +53,7 @@ transcript_dir: ~/Documents/Obsidian/Personal/60 Periodic Notes/Transcripts
 # file is renamed to `*.answer.json.done`; an unparseable one is left in place,
 # because silently dropping a peer's message is the failure this path prevents.
 # Empty disables the relay entirely.
-relay_dir: ~/Documents/Assistant/Personal/relay
+relay_dir: ~/assistants/Personal/relay
 
 # Does speaking while the assistant is answering CANCEL that answer?
 #
@@ -116,17 +116,17 @@ barge_in_off: false
 # session is told that one folder. Set it to the bot's own TRANSCRIPT_DIR.
 # identities:
 #   sc:                          # matches sc-assistant's IDENTITY=sc
-#     cwd: ~/Documents/Obsidian/StarCitizen
-#     claude_script: ~/Documents/workspaces/scripts/cc-sc
+#     cwd: ~/vaults/private-starcitizen
+#     claude_script: ~/code/scripts/cc-sc
 #     chat_bridge_url: http://127.0.0.1:8091/chat
 #   boss:                        # matches boss-assistant's IDENTITY=boss
-#     cwd: ~/Documents/Obsidian/Boss
-#     claude_script: ~/Documents/workspaces/scripts/cc-boss
+#     cwd: ~/vaults/private-boss
+#     claude_script: ~/code/scripts/cc-boss
 #     chat_bridge_url: http://127.0.0.1:8101/chat
-#     transcript_dir: ~/Documents/Obsidian/Boss/70 Source Material/Discord
+#     transcript_dir: ~/vaults/private-boss/70 Source Material/Discord
 #   bro:                         # matches brogrammers-assistant's IDENTITY=bro
-#     cwd: ~/Documents/Obsidian/BrogrammersAssistant
-#     claude_script: ~/Documents/workspaces/scripts/cc-discord-assistant-bro
+#     cwd: ~/assistants/Brogrammers
+#     claude_script: ~/code/scripts/cc-discord-assistant-bro
 #     chat_bridge_url: http://127.0.0.1:8131/chat
 #
 # Still accepted, for a bot that has no IDENTITY set: an entry keyed by
@@ -135,7 +135,7 @@ barge_in_off: false
 # receives has no identity segment (`voice:<guildId>`, not
 # `voice:<guildId>:<identity>`).
 #   "123456789012345678":       # a guild, for a bot with no IDENTITY set
-#     cwd: ~/Documents/Obsidian/StarCitizen
+#     cwd: ~/vaults/private-starcitizen
 #
 # strict: true                 # opt-in, default false — see below
 
@@ -147,7 +147,7 @@ barge_in_off: false
 # key names no identity, or an identity absent from the map above, is served
 # by the top-level cwd/claude_script at the head of this file, which is the
 # MOST PRIVILEGED persona on the machine: the Personal vault, and
-# cc-personal's --add-dir over every repo under ~/Documents/workspaces. A
+# cc-personal's --add-dir over every repo under ~/code. A
 # new bot whose IDENTITY is unset, misspelled, or missing an entry above
 # does not error — it silently inherits that access.
 #
