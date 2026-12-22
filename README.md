@@ -50,7 +50,7 @@ ALLOWED_USER_IDS=<your-discord-user-id> \
   make run
 
 # add voice: speech-to-speech in realtime mode, LLM slot pointed at the same endpoint
-S2S_MODE=realtime ~/Documents/workspaces/scripts/s2s-minimax
+S2S_MODE=realtime ~/code/scripts/s2s-minimax
 ```
 
 DM the bot to use text. `/join` from a voice channel to use voice, `/leave` to stop. `/cancel` stops the reply currently being spoken without speaking over it — it works whether or not barge-in is enabled, and replies `Nothing is playing right now.` when idle. It stops playback only: the reply is still generated server-side and still reaches the transcript.
@@ -102,12 +102,12 @@ One instance, one config — no profiles. Two configurations means two deploymen
 The setting worth knowing is `claude_script`:
 
 ```yaml
-claude_script: ~/Documents/workspaces/scripts/cc-personal
+claude_script: ~/code/scripts/cc-personal
 ```
 
 Without it the shim spawns a bare `claude`, which sees nothing outside `cwd` — so the bot could read the vault and nothing else, while a desk session launched by the same wrapper could read every repo. That gap is invisible until `switch` picks up a desk session and it can no longer open a file its own history shows it reading. Naming the launcher instead of restating its flags is how `vault-cli` avoids the same drift.
 
-⚠️ It widens blast radius on purpose: the launcher's `--add-dir` set becomes readable by everyone on the Discord allowlist, and `cc-personal` adds `~/Documents/workspaces`. Unset by default.
+⚠️ It widens blast radius on purpose: the launcher's `--add-dir` set becomes readable by everyone on the Discord allowlist, and `cc-personal` adds `~/code`. Unset by default.
 
 ### The contract
 

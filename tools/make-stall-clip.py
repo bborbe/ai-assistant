@@ -4,7 +4,7 @@
 # dependencies = ["numpy"]
 # ///
 # `speech_to_speech` is deliberately NOT declared here: it is the local checkout
-# at ~/Documents/workspaces/speech-to-speech, not a published distribution. Run
+# at ~/code/speech-to-speech, not a published distribution. Run
 # this script from that project's own `uv run` (see the docstring below), which
 # is the only environment where the package and the MLX model both resolve.
 """Render the stall filler to PCM in the SAME voice the bot speaks in.
@@ -26,10 +26,10 @@ src/voice.js's `up()` already knows how to convert to Discord's 48 kHz stereo.
 
 Run it inside the speech-to-speech venv (the model lives there):
 
-    cd ~/Documents/workspaces/speech-to-speech
+    cd ~/code/speech-to-speech
     uv run --python 3.13 python \\
-      ~/Documents/workspaces/ai-assistant/tools/make-stall-clip.py \\
-      ~/Documents/workspaces/ai-assistant/src/stall-clip.pcm
+      ~/code/ai-assistant/tools/make-stall-clip.py \\
+      ~/code/ai-assistant/src/stall-clip.pcm
 
 The first run loads the MLX model (~60s); later runs are fast. Re-run it only
 when the line or the live voice config changes — the committed .pcm is the
