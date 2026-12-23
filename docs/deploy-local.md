@@ -67,7 +67,7 @@ shell-init: error retrieving current directory: getcwd: cannot access parent dir
 /bin/bash: /Users/…/Documents/workspaces/discord-assistant/scripts/launchd-run.sh: Operation not permitted
 ```
 
-Since this repo lives under `~/Documents`, a plist pointing `ProgramArguments` at `scripts/launchd-run.sh` in place **never starts**. It is not a `chmod` problem; TCC is a separate layer, and no amount of `chmod +x` helps.
+Since this repo then lived under `~/Documents` (it has since moved to `$HOME/code`), a plist pointing `ProgramArguments` at `scripts/launchd-run.sh` in place **never starts**. It is not a `chmod` problem; TCC is a separate layer, and no amount of `chmod +x` helps.
 
 Measured on 2026-08-09 with a two-way probe, because the failure mode is easy to misdiagnose:
 
@@ -76,7 +76,7 @@ Measured on 2026-08-09 with a two-way probe, because the failure mode is easy to
 | script in `/tmp`, reading this repo | **runs, reads fine**              |
 | identical script inside the repo    | **exit 126 before a single line** |
 
-So only **being executed** from a protected folder is blocked. Reading `~/Documents` afterwards is fine — which is why `semantic-search-http` happily indexes the vaults, and why `tts-mcp` runs with its working directory inside `~/Documents/workspaces`: both are _executed_ from `~/.local/bin`.
+So only **being executed** from a protected folder is blocked. Reading `$HOME/Documents` afterwards is fine — which is why `semantic-search-http` happily indexes the vaults, and why `tts-mcp` runs with its working directory inside `$HOME/code`: both are _executed_ from `~/.local/bin`.
 
 The grants are per responsible binary, and visible:
 

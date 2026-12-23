@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 - MINOR version when you add functionality in a backwards-compatible manner, and
 - PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- docs: name the new code folder in deploy-local.md
+
 ## v0.62.4
 
 - fix: the shim's default working directory, the `s2s-minimax` checkout path and the example configs name `~/code`, `~/vaults` and `~/assistants`, where repos and vaults now live

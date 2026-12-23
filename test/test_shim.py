@@ -2479,7 +2479,7 @@ class PathSettingsAreExpanded(unittest.TestCase):
     Every relay test injects a real temp path, so none of them could fail on
     this — and none did, through the PR review and the release. It surfaced only
     at deploy, reading the live config: `RELAY_DIR` came back as the literal
-    string `~/Documents/Assistant/Personal/relay`, and `Path("~/x")` names a
+    string `$HOME/assistants/Personal/relay`, and `Path("~/x")` names a
     directory actually called `~` in the cwd, so the inbox would never have been
     found and the feature would have been silently inert. `TRANSCRIPT_DIR` had
     the same latent bug, and `config.example.yaml` writes every path as `~/…`.
