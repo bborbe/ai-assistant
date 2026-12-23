@@ -10,7 +10,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
-- name the new code folder in deploy-local.md
+- docs: name the new code folder in deploy-local.md
 
 ## v0.62.4
 
